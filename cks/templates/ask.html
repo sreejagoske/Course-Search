@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% block title %}Ask · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Ask the course notes</h1>
+<p class="sub">Answers are built only from sentences in the course notes, each with a citation to the passage it came from. If the notes don't cover your question, it says so instead of guessing.</p></div></div>
+<form method="get" action="{{ url_for('ask') }}" class="searchbox" role="search" aria-label="Ask a question">
+  <div class="q">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+    <label for="q" class="sr-only">Your question</label>
+    <input id="q" type="search" name="q" maxlength="500" value="{{ p.q }}" placeholder="e.g. What happens to committed work if the server crashes?" autocomplete="off"
+      aria-describedby="{{ 'q-error' if error else 'q-hint' }}"{% if error %} aria-invalid="true"{% endif %}>
+    <button>Ask</button>
+  </div>
+  <div class="opts">
+    <div><label for="course">Course</label><select id="course" name="course"><option value="">All</option>
+      {% for c in courses %}<option value="{{ c.course_code }}" {% if p.course == c.course_code %}selected{% endif %}>{{ c.course_code }}</option>{% endfor %}</select></div>
+    <div><label for="topic">Topic</label><select id="topic" name="topic"><option value="">All</option>
+      {% for t in topics %}<option {% if p.topic == t.name %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+  </div>
+  <p id="q-hint" class="sr-only">The answer is assembled from sentences in the retrieved passages, with numbered citations.</p>
+</form>
+{% if error %}<div class="flash error" id="q-error" role="alert">{{ error }}</div>{% endif %}
+{% if result %}
+<section aria-labelledby="ans-h" class="card" id="search-status" role="status">
+  {% if result.status == 'answered' %}
+    <h2 id="ans-h" style="margin-top:0">Answer</h2>
+    <p style="font-size:17px;line-height:1.7;color:var(--ink);max-width:70ch">
+    {% for s in result.sentences %}{{ s.text }} <a href="#src-{{ s.cite }}" class="cite" aria-label="source {{ s.cite }}">[{{ s.cite }}]</a> {% endfor %}
+    </p>
+    <p class="hint">Every sentence above is copied word for word from the passage it cites. Best passage distance {{ '%.3f'|format(result.passages[0].score) }}.</p>
+  {% else %}
+    <h2 id="ans-h" style="margin-top:0">Not enough in the course notes</h2>
+    <p>{% if result.status == 'no_passages' %}No published passages match these filters.{% else %}The closest passage is at cosine distance {{ '%.3f'|format(result.passages[0].score) }}, above the {{ '%.2f'|format(threshold) }} limit for answering, so I won't guess. The nearest passages are listed below in case they help.{% endif %}</p>
+  {% endif %}
+</section>
+{% set list = result.sources if result.status == 'answered' else result.passages %}
+{% if list %}
+<h2>{{ 'Sources' if result.status == 'answered' else 'Closest passages' }}</h2>
+<ol class="results" style="list-style:none;margin:0;padding:0" aria-label="{{ 'Sources' if result.status == 'answered' else 'Closest passages' }}">
+{% for r in list %}
+<li><article class="result" id="src-{{ r.n if result.status == 'answered' else loop.index }}" aria-labelledby="s{{ loop.index }}">
+  <div class="top-r">
+    <span class="rank" aria-hidden="true">{{ r.n if result.status == 'answered' else loop.index }}</span>
+    <div class="ttl"><a id="s{{ loop.index }}" href="{{ url_for('doc_view', doc_id=r.doc_id, chunk=r.chunk_no) }}#hit">{{ r.title }}</a>
+      <div class="meta">{{ r.course_code }} · section “{{ r.section_label }}” · passage {{ r.chunk_no }}<br>{{ r.source_ref }}</div></div>
+    <div class="score"><b>{{ '%.4f'|format(r.score) }}</b>cosine distance</div>
+  </div>
+  <p>{{ r.passage_text }}</p>
+</article></li>
+{% endfor %}
+</ol>
+{% endif %}
+{% endif %}
+{% endblock %}

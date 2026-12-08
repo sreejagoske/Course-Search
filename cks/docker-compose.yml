@@ -1,0 +1,27 @@
+# Everything in Docker:   docker compose up --build      then open http://localhost:5000
+# Only the database (for ./start.sh or python run.py):   docker compose up -d db   (localhost:5433)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: cks
+    ports:
+      - "5433:5432"
+    volumes:
+      - cks_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://postgres:cks@db:5432/cks
+      CKS_DEMO_FAILURES: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  cks_pgdata:

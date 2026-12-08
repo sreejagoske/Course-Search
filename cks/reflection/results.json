@@ -1,0 +1,1048 @@
+[
+ {
+  "id": "E1",
+  "kind": "exact terms",
+  "query": "two-phase locking",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 2,
+     "section": "Two-phase locking",
+     "score": 0.1,
+     "passage": "Under two-phase locking a transaction acquires all of its locks before releasing any. This growing-then-shrinking pattern guarantees conflict serializability wh"
+    }
+   ],
+   "exact": [
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 2,
+     "section": "Two-phase locking",
+     "score": 0.3694,
+     "passage": "Under two-phase locking a transaction acquires all of its locks before releasing any. This growing-then-shrinking pattern guarantees conflict serializability wh"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 3,
+     "section": "Shared and exclusive locks",
+     "score": 0.5963,
+     "passage": "A shared lock lets several transactions read an item together, while an exclusive lock gives one transaction the right to write it. SELECT ... FOR UPDATE takes "
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 1,
+     "section": "Conflicts between transactions",
+     "score": 0.6465,
+     "passage": "Two operations conflict when they come from different transactions, access the same item, and at least one of them is a write. A schedule is conflict serializab"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 4,
+     "section": "Deadlocks",
+     "score": 0.6948,
+     "passage": "A deadlock happens when transactions wait for each other's locks in a cycle. Databases detect the cycle and abort one of the transactions, so applications shoul"
+    },
+    {
+     "doc": "Transactions and ACID",
+     "chunk": 3,
+     "section": "Consistency and isolation",
+     "score": 0.7494,
+     "passage": "Consistency means a transaction that starts from a valid state ends in a valid state, with all constraints satisfied. Isolation means concurrent transactions do"
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 2,
+     "section": "Two-phase locking",
+     "score": 0.3694,
+     "passage": "Under two-phase locking a transaction acquires all of its locks before releasing any. This growing-then-shrinking pattern guarantees conflict serializability wh"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 3,
+     "section": "Shared and exclusive locks",
+     "score": 0.5963,
+     "passage": "A shared lock lets several transactions read an item together, while an exclusive lock gives one transaction the right to write it. SELECT ... FOR UPDATE takes "
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 1,
+     "section": "Conflicts between transactions",
+     "score": 0.6465,
+     "passage": "Two operations conflict when they come from different transactions, access the same item, and at least one of them is a write. A schedule is conflict serializab"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 4,
+     "section": "Deadlocks",
+     "score": 0.6948,
+     "passage": "A deadlock happens when transactions wait for each other's locks in a cycle. Databases detect the cycle and abort one of the transactions, so applications shoul"
+    },
+    {
+     "doc": "Transactions and ACID",
+     "chunk": 3,
+     "section": "Consistency and isolation",
+     "score": 0.7494,
+     "passage": "Consistency means a transaction that starts from a valid state ends in a valid state, with all constraints satisfied. Isolation means concurrent transactions do"
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "E2",
+  "kind": "exact terms",
+  "query": "Boyce-Codd normal form",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Reducing E-R Diagrams to Relational Schemas",
+     "chunk": 5,
+     "section": "Specialization",
+     "score": 0.7387,
+     "passage": "A specialization can be reduced by creating a table for the general entity and one table per subclass that holds the subclass key as both primary key and foreig"
+    },
+    {
+     "doc": "The Relational Model and Keys",
+     "chunk": 3,
+     "section": "Primary keys",
+     "score": 0.7485,
+     "passage": "The primary key is the candidate key the designer chooses to identify rows. Its attributes may not be null, and it should rarely change, which is why surrogate "
+    },
+    {
+     "doc": "BCNF and Third Normal Form",
+     "chunk": 3,
+     "section": "Third normal form",
+     "score": 0.7703,
+     "passage": "3NF relaxes BCNF by also allowing X -> A when A belongs to some candidate key. Every relation has a 3NF decomposition that is both lossless and dependency prese"
+    },
+    {
+     "doc": "Depth-First Search",
+     "chunk": 5,
+     "section": "The white-path theorem",
+     "score": 0.7737,
+     "passage": "A vertex v becomes a descendant of u exactly when, at the time u is discovered, there is a path from u to v consisting entirely of white vertices."
+    },
+    {
+     "doc": "SQL Basics: SELECT, WHERE and ORDER BY",
+     "chunk": 5,
+     "section": "Renaming and aliases",
+     "score": 0.7905,
+     "passage": "The AS keyword renames a column or gives a table an alias. Aliases are required when a table is joined with itself, for example to compare an employee's salary "
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Reducing E-R Diagrams to Relational Schemas",
+     "chunk": 5,
+     "section": "Specialization",
+     "score": 0.7387,
+     "passage": "A specialization can be reduced by creating a table for the general entity and one table per subclass that holds the subclass key as both primary key and foreig"
+    },
+    {
+     "doc": "The Relational Model and Keys",
+     "chunk": 3,
+     "section": "Primary keys",
+     "score": 0.7485,
+     "passage": "The primary key is the candidate key the designer chooses to identify rows. Its attributes may not be null, and it should rarely change, which is why surrogate "
+    },
+    {
+     "doc": "BCNF and Third Normal Form",
+     "chunk": 3,
+     "section": "Third normal form",
+     "score": 0.7703,
+     "passage": "3NF relaxes BCNF by also allowing X -> A when A belongs to some candidate key. Every relation has a 3NF decomposition that is both lossless and dependency prese"
+    },
+    {
+     "doc": "Depth-First Search",
+     "chunk": 5,
+     "section": "The white-path theorem",
+     "score": 0.7737,
+     "passage": "A vertex v becomes a descendant of u exactly when, at the time u is discovered, there is a path from u to v consisting entirely of white vertices."
+    },
+    {
+     "doc": "SQL Basics: SELECT, WHERE and ORDER BY",
+     "chunk": 5,
+     "section": "Renaming and aliases",
+     "score": 0.7905,
+     "passage": "The AS keyword renames a column or gives a table an alias. Aliases are required when a table is joined with itself, for example to compare an employee's salary "
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "E3",
+  "kind": "exact terms",
+  "query": "Dijkstra's algorithm with a binary heap",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [
+    {
+     "doc": "Shortest Paths: Dijkstra and Bellman-Ford",
+     "chunk": 3,
+     "section": "Dijkstra's algorithm",
+     "score": 0.0027,
+     "passage": "Dijkstra's algorithm repeatedly removes the vertex with the smallest distance estimate from a priority queue and relaxes its outgoing edges. It requires non-neg"
+    }
+   ],
+   "exact": [
+    {
+     "doc": "Shortest Paths: Dijkstra and Bellman-Ford",
+     "chunk": 3,
+     "section": "Dijkstra's algorithm",
+     "score": 0.3155,
+     "passage": "Dijkstra's algorithm repeatedly removes the vertex with the smallest distance estimate from a priority queue and relaxes its outgoing edges. It requires non-neg"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 5,
+     "section": "Priority queues",
+     "score": 0.3664,
+     "passage": "Heaps also implement priority queues with insert, maximum, extract-max and increase-key in O(log n) time. Dijkstra's and Prim's algorithms rely on a min-priorit"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 1,
+     "section": "The heap property",
+     "score": 0.4886,
+     "passage": "A binary max-heap is a nearly complete binary tree stored in an array, where every node is at least as large as its children. The largest element is therefore a"
+    },
+    {
+     "doc": "Minimum Spanning Trees",
+     "chunk": 4,
+     "section": "Prim's algorithm",
+     "score": 0.5079,
+     "passage": "Prim's algorithm grows a single tree from a start vertex, always adding the lightest edge that leaves the tree. With a binary heap as the priority queue it runs"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 4,
+     "section": "Heapsort",
+     "score": 0.5213,
+     "passage": "Heapsort builds a max-heap, then repeatedly swaps the root with the last element, shrinks the heap, and restores the heap property. It sorts in place in O(n log"
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Shortest Paths: Dijkstra and Bellman-Ford",
+     "chunk": 3,
+     "section": "Dijkstra's algorithm",
+     "score": 0.3155,
+     "passage": "Dijkstra's algorithm repeatedly removes the vertex with the smallest distance estimate from a priority queue and relaxes its outgoing edges. It requires non-neg"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 5,
+     "section": "Priority queues",
+     "score": 0.3664,
+     "passage": "Heaps also implement priority queues with insert, maximum, extract-max and increase-key in O(log n) time. Dijkstra's and Prim's algorithms rely on a min-priorit"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 1,
+     "section": "The heap property",
+     "score": 0.4886,
+     "passage": "A binary max-heap is a nearly complete binary tree stored in an array, where every node is at least as large as its children. The largest element is therefore a"
+    },
+    {
+     "doc": "Minimum Spanning Trees",
+     "chunk": 4,
+     "section": "Prim's algorithm",
+     "score": 0.5079,
+     "passage": "Prim's algorithm grows a single tree from a start vertex, always adding the lightest edge that leaves the tree. With a binary heap as the priority queue it runs"
+    },
+    {
+     "doc": "Heaps and Heapsort",
+     "chunk": 4,
+     "section": "Heapsort",
+     "score": 0.5213,
+     "passage": "Heapsort builds a max-heap, then repeatedly swaps the root with the last element, shrinks the heap, and restores the heap property. It sorts in place in O(n log"
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "P1",
+  "kind": "paraphrase",
+  "query": "How can several users update data without interfering with one another?",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 3,
+     "section": "Shared and exclusive locks",
+     "score": 0.5866,
+     "passage": "A shared lock lets several transactions read an item together, while an exclusive lock gives one transaction the right to write it. SELECT ... FOR UPDATE takes "
+    },
+    {
+     "doc": "Views and Integrity Constraints",
+     "chunk": 2,
+     "section": "Updatable views",
+     "score": 0.6304,
+     "passage": "A view can be updated only when each of its rows corresponds to exactly one row of a single base table. Views with joins, aggregates or DISTINCT are generally n"
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 2,
+     "section": "Write-ahead logging",
+     "score": 0.6414,
+     "passage": "Write-ahead logging records each update in the log before the data page is written to disk. Because the log record reaches stable storage first, committed work "
+    },
+    {
+     "doc": "Functional Dependencies",
+     "chunk": 2,
+     "section": "Redundancy and anomalies",
+     "score": 0.6747,
+     "passage": "When a table stores a fact that depends on only part of its key, the fact is repeated in many rows. This redundancy causes update anomalies, where one copy is c"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 1,
+     "section": "Conflicts between transactions",
+     "score": 0.69,
+     "passage": "Two operations conflict when they come from different transactions, access the same item, and at least one of them is a write. A schedule is conflict serializab"
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 3,
+     "section": "Shared and exclusive locks",
+     "score": 0.5866,
+     "passage": "A shared lock lets several transactions read an item together, while an exclusive lock gives one transaction the right to write it. SELECT ... FOR UPDATE takes "
+    },
+    {
+     "doc": "Views and Integrity Constraints",
+     "chunk": 2,
+     "section": "Updatable views",
+     "score": 0.6304,
+     "passage": "A view can be updated only when each of its rows corresponds to exactly one row of a single base table. Views with joins, aggregates or DISTINCT are generally n"
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 2,
+     "section": "Write-ahead logging",
+     "score": 0.6414,
+     "passage": "Write-ahead logging records each update in the log before the data page is written to disk. Because the log record reaches stable storage first, committed work "
+    },
+    {
+     "doc": "Functional Dependencies",
+     "chunk": 2,
+     "section": "Redundancy and anomalies",
+     "score": 0.6747,
+     "passage": "When a table stores a fact that depends on only part of its key, the fact is repeated in many rows. This redundancy causes update anomalies, where one copy is c"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 1,
+     "section": "Conflicts between transactions",
+     "score": 0.69,
+     "passage": "Two operations conflict when they come from different transactions, access the same item, and at least one of them is a write. A schedule is conflict serializab"
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "P2",
+  "kind": "paraphrase",
+  "query": "How do I avoid storing the same fact in two places in my tables?",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Functional Dependencies",
+     "chunk": 2,
+     "section": "Redundancy and anomalies",
+     "score": 0.4761,
+     "passage": "When a table stores a fact that depends on only part of its key, the fact is repeated in many rows. This redundancy causes update anomalies, where one copy is c"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 4,
+     "section": "Counting with joins",
+     "score": 0.624,
+     "passage": "Joining a table to two different child tables multiplies rows: each document row is repeated once per chunk and once per topic. Counting after such a join infla"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 2,
+     "section": "Natural joins and USING",
+     "score": 0.628,
+     "passage": "A natural join matches on every pair of columns with the same name, which can silently add unwanted conditions. JOIN ... USING names the shared columns explicit"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 3,
+     "section": "Outer joins",
+     "score": 0.7094,
+     "passage": "A left outer join keeps every row of the left table, filling the columns of the right table with nulls when there is no match. Right and full outer joins keep u"
+    },
+    {
+     "doc": "Reducing E-R Diagrams to Relational Schemas",
+     "chunk": 1,
+     "section": "Strong entity sets",
+     "score": 0.7193,
+     "passage": "Each strong entity set becomes a table with the same attributes, and its primary key carries over unchanged. Composite attributes are flattened into one column "
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Functional Dependencies",
+     "chunk": 2,
+     "section": "Redundancy and anomalies",
+     "score": 0.4761,
+     "passage": "When a table stores a fact that depends on only part of its key, the fact is repeated in many rows. This redundancy causes update anomalies, where one copy is c"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 4,
+     "section": "Counting with joins",
+     "score": 0.624,
+     "passage": "Joining a table to two different child tables multiplies rows: each document row is repeated once per chunk and once per topic. Counting after such a join infla"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 2,
+     "section": "Natural joins and USING",
+     "score": 0.628,
+     "passage": "A natural join matches on every pair of columns with the same name, which can silently add unwanted conditions. JOIN ... USING names the shared columns explicit"
+    },
+    {
+     "doc": "SQL Joins",
+     "chunk": 3,
+     "section": "Outer joins",
+     "score": 0.7094,
+     "passage": "A left outer join keeps every row of the left table, filling the columns of the right table with nulls when there is no match. Right and full outer joins keep u"
+    },
+    {
+     "doc": "Reducing E-R Diagrams to Relational Schemas",
+     "chunk": 1,
+     "section": "Strong entity sets",
+     "score": 0.7193,
+     "passage": "Each strong entity set becomes a table with the same attributes, and its primary key carries over unchanged. Composite attributes are flattened into one column "
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "P3",
+  "kind": "paraphrase",
+  "query": "What makes a lookup by key fast without reading the whole table?",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "B+-Tree Indexes",
+     "chunk": 1,
+     "section": "Why indexes exist",
+     "score": 0.3466,
+     "passage": "Without an index, finding rows that match a condition requires reading the whole table. An index is an auxiliary structure that maps search key values to row lo"
+    },
+    {
+     "doc": "Vector Search with pgvector",
+     "chunk": 4,
+     "section": "Exact search",
+     "score": 0.4212,
+     "passage": "Exact search computes the distance from the query to every eligible chunk and sorts the results. It is slower on large tables, but it is the correct baseline be"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 3,
+     "section": "Hash joins",
+     "score": 0.4634,
+     "passage": "A hash join builds a hash table on the smaller input and probes it with each row of the larger input. It is usually the fastest choice for large equality joins "
+    },
+    {
+     "doc": "Hash Indexes and Choosing Indexes",
+     "chunk": 3,
+     "section": "Costs of indexes",
+     "score": 0.4975,
+     "passage": "Every index speeds up some reads but slows down inserts, updates and deletes, because each index must be maintained. Indexes also use disk space, so a table sho"
+    },
+    {
+     "doc": "Hash Indexes and Choosing Indexes",
+     "chunk": 1,
+     "section": "Hash indexes",
+     "score": 0.5227,
+     "passage": "A hash index applies a hash function to the search key to find a bucket of row pointers. It answers equality lookups in close to one page access, but it cannot "
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "B+-Tree Indexes",
+     "chunk": 1,
+     "section": "Why indexes exist",
+     "score": 0.3466,
+     "passage": "Without an index, finding rows that match a condition requires reading the whole table. An index is an auxiliary structure that maps search key values to row lo"
+    },
+    {
+     "doc": "Vector Search with pgvector",
+     "chunk": 4,
+     "section": "Exact search",
+     "score": 0.4212,
+     "passage": "Exact search computes the distance from the query to every eligible chunk and sorts the results. It is slower on large tables, but it is the correct baseline be"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 3,
+     "section": "Hash joins",
+     "score": 0.4634,
+     "passage": "A hash join builds a hash table on the smaller input and probes it with each row of the larger input. It is usually the fastest choice for large equality joins "
+    },
+    {
+     "doc": "Hash Indexes and Choosing Indexes",
+     "chunk": 3,
+     "section": "Costs of indexes",
+     "score": 0.4975,
+     "passage": "Every index speeds up some reads but slows down inserts, updates and deletes, because each index must be maintained. Indexes also use disk space, so a table sho"
+    },
+    {
+     "doc": "Hash Indexes and Choosing Indexes",
+     "chunk": 1,
+     "section": "Hash indexes",
+     "score": 0.5227,
+     "passage": "A hash index applies a hash function to the search key to find a bucket of row pointers. It answers equality lookups in close to one page access, but it cannot "
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "P4",
+  "kind": "paraphrase",
+  "query": "How do you break a big problem into overlapping smaller ones and reuse the answers?",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Dynamic Programming: Rod Cutting",
+     "chunk": 1,
+     "section": "When dynamic programming applies",
+     "score": 0.593,
+     "passage": "Dynamic programming solves problems with optimal substructure and overlapping subproblems. Instead of recomputing the same subproblem many times, it stores each"
+    },
+    {
+     "doc": "Recurrences and the Master Theorem",
+     "chunk": 1,
+     "section": "Recurrences from divide and conquer",
+     "score": 0.6616,
+     "passage": "A divide-and-conquer algorithm that splits a problem of size n into a subproblems of size n/b and does f(n) extra work has running time T(n) = a T(n/b) + f(n). "
+    },
+    {
+     "doc": "Greedy Algorithms and Activity Selection",
+     "chunk": 2,
+     "section": "Activity selection",
+     "score": 0.6928,
+     "passage": "Given activities with start and finish times, the goal is to schedule the largest set of non-overlapping activities in one room. Repeatedly choosing the activit"
+    },
+    {
+     "doc": "Merge Sort",
+     "chunk": 2,
+     "section": "The merge procedure",
+     "score": 0.7149,
+     "passage": "Merging scans both sorted halves from left to right and repeatedly copies the smaller front element into the output. It takes linear time in the total number of"
+    },
+    {
+     "doc": "Dynamic Programming: Rod Cutting",
+     "chunk": 4,
+     "section": "Bottom-up tabulation",
+     "score": 0.7544,
+     "passage": ", n in order, so every subproblem it needs is already solved. Rod cutting then takes Theta(n^2) time."
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Dynamic Programming: Rod Cutting",
+     "chunk": 1,
+     "section": "When dynamic programming applies",
+     "score": 0.593,
+     "passage": "Dynamic programming solves problems with optimal substructure and overlapping subproblems. Instead of recomputing the same subproblem many times, it stores each"
+    },
+    {
+     "doc": "Recurrences and the Master Theorem",
+     "chunk": 1,
+     "section": "Recurrences from divide and conquer",
+     "score": 0.6616,
+     "passage": "A divide-and-conquer algorithm that splits a problem of size n into a subproblems of size n/b and does f(n) extra work has running time T(n) = a T(n/b) + f(n). "
+    },
+    {
+     "doc": "Greedy Algorithms and Activity Selection",
+     "chunk": 2,
+     "section": "Activity selection",
+     "score": 0.6928,
+     "passage": "Given activities with start and finish times, the goal is to schedule the largest set of non-overlapping activities in one room. Repeatedly choosing the activit"
+    },
+    {
+     "doc": "Merge Sort",
+     "chunk": 2,
+     "section": "The merge procedure",
+     "score": 0.7149,
+     "passage": "Merging scans both sorted halves from left to right and repeatedly copies the smaller front element into the output. It takes linear time in the total number of"
+    },
+    {
+     "doc": "Dynamic Programming: Rod Cutting",
+     "chunk": 4,
+     "section": "Bottom-up tabulation",
+     "score": 0.7544,
+     "passage": ", n in order, so every subproblem it needs is already solved. Rod cutting then takes Theta(n^2) time."
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "P5",
+  "kind": "paraphrase",
+  "query": "What happens to committed work if the server crashes?",
+  "course": null,
+  "topic": null,
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 1,
+     "section": "Failures to recover from",
+     "score": 0.4941,
+     "passage": "A database must survive transaction failures, system crashes that lose main memory, and disk failures. The recovery system restores the database to a consistent"
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 2,
+     "section": "Write-ahead logging",
+     "score": 0.4976,
+     "passage": "Write-ahead logging records each update in the log before the data page is written to disk. Because the log record reaches stable storage first, committed work "
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 3,
+     "section": "Redo and undo",
+     "score": 0.5074,
+     "passage": "After a crash, the recovery manager redoes the logged changes of committed transactions and undoes the changes of transactions that never committed. Log records"
+    },
+    {
+     "doc": "Transactions and ACID",
+     "chunk": 1,
+     "section": "What a transaction is",
+     "score": 0.5592,
+     "passage": "A transaction is a unit of work that reads and writes data and must either complete entirely or have no effect. BEGIN starts it, COMMIT makes its changes perman"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 4,
+     "section": "Deadlocks",
+     "score": 0.5911,
+     "passage": "A deadlock happens when transactions wait for each other's locks in a cycle. Databases detect the cycle and abort one of the transactions, so applications shoul"
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 1,
+     "section": "Failures to recover from",
+     "score": 0.4941,
+     "passage": "A database must survive transaction failures, system crashes that lose main memory, and disk failures. The recovery system restores the database to a consistent"
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 2,
+     "section": "Write-ahead logging",
+     "score": 0.4976,
+     "passage": "Write-ahead logging records each update in the log before the data page is written to disk. Because the log record reaches stable storage first, committed work "
+    },
+    {
+     "doc": "Recovery and Write-Ahead Logging",
+     "chunk": 3,
+     "section": "Redo and undo",
+     "score": 0.5074,
+     "passage": "After a crash, the recovery manager redoes the logged changes of committed transactions and undoes the changes of transactions that never committed. Log records"
+    },
+    {
+     "doc": "Transactions and ACID",
+     "chunk": 1,
+     "section": "What a transaction is",
+     "score": 0.5592,
+     "passage": "A transaction is a unit of work that reads and writes data and must either complete entirely or have no effect. BEGIN starts it, COMMIT makes its changes perman"
+    },
+    {
+     "doc": "Concurrency Control and Locking",
+     "chunk": 4,
+     "section": "Deadlocks",
+     "score": 0.5911,
+     "passage": "A deadlock happens when transactions wait for each other's locks in a cycle. Databases detect the cycle and abort one of the transactions, so applications shoul"
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "F1",
+  "kind": "filtered",
+  "query": "order of tasks that depend on each other",
+  "course": "CS-GY 6033",
+  "topic": "graphs",
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 1,
+     "section": "Directed acyclic graphs",
+     "score": 0.7299,
+     "passage": "A directed acyclic graph has no directed cycles and models dependencies, such as course prerequisites or build steps. A topological order lists the vertices so "
+    },
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 2,
+     "section": "Topological sort with DFS",
+     "score": 0.7337,
+     "passage": "Run DFS and insert each vertex at the front of a list when it finishes. In a DAG every edge (u, v) has v finishing before u, so decreasing finishing times give "
+    },
+    {
+     "doc": "Minimum Spanning Trees",
+     "chunk": 3,
+     "section": "Kruskal's algorithm",
+     "score": 0.7634,
+     "passage": "Kruskal's algorithm sorts the edges by weight and adds an edge whenever it connects two different components. A disjoint-set structure tracks the components, gi"
+    },
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 4,
+     "section": "Kosaraju's algorithm",
+     "score": 0.7727,
+     "passage": "Run DFS on G to get finishing times, then run DFS on the transpose graph, considering vertices in decreasing order of finishing time. Each tree of the second se"
+    },
+    {
+     "doc": "Shortest Paths: Dijkstra and Bellman-Ford",
+     "chunk": 5,
+     "section": "Shortest paths in DAGs",
+     "score": 0.7927,
+     "passage": "In a directed acyclic graph, relaxing edges in topological order finds all shortest paths in Theta(V + E) time, even with negative weights."
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 1,
+     "section": "Directed acyclic graphs",
+     "score": 0.7299,
+     "passage": "A directed acyclic graph has no directed cycles and models dependencies, such as course prerequisites or build steps. A topological order lists the vertices so "
+    },
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 2,
+     "section": "Topological sort with DFS",
+     "score": 0.7337,
+     "passage": "Run DFS and insert each vertex at the front of a list when it finishes. In a DAG every edge (u, v) has v finishing before u, so decreasing finishing times give "
+    },
+    {
+     "doc": "Minimum Spanning Trees",
+     "chunk": 3,
+     "section": "Kruskal's algorithm",
+     "score": 0.7634,
+     "passage": "Kruskal's algorithm sorts the edges by weight and adds an edge whenever it connects two different components. A disjoint-set structure tracks the components, gi"
+    },
+    {
+     "doc": "Topological Sort and Strongly Connected Components",
+     "chunk": 4,
+     "section": "Kosaraju's algorithm",
+     "score": 0.7727,
+     "passage": "Run DFS on G to get finishing times, then run DFS on the transpose graph, considering vertices in decreasing order of finishing time. Each tree of the second se"
+    },
+    {
+     "doc": "Shortest Paths: Dijkstra and Bellman-Ford",
+     "chunk": 5,
+     "section": "Shortest paths in DAGs",
+     "score": 0.7927,
+     "passage": "In a directed acyclic graph, relaxing edges in topological order finds all shortest paths in Theta(V + E) time, even with negative weights."
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 8,
+    "overlap": 8,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 2,
+    "overlap": 2,
+    "exact": 10
+   }
+  }
+ },
+ {
+  "id": "F2",
+  "kind": "filtered",
+  "query": "choosing the best way to run a query",
+  "course": "CS-GY 6083",
+  "topic": "query-processing",
+  "modes": {
+   "keyword": [],
+   "exact": [
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 1,
+     "section": "Steps of query processing",
+     "score": 0.5428,
+     "passage": "A query is parsed, translated into relational algebra, optimized into an execution plan, and then evaluated. The plan chooses an access path for every table and"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 2,
+     "section": "Nested-loop joins",
+     "score": 0.7059,
+     "passage": "A nested-loop join compares every row of the outer input with every row of the inner input. It is simple and works for any join condition, and with an index on "
+    },
+    {
+     "doc": "Vector Search with pgvector",
+     "chunk": 4,
+     "section": "Exact search",
+     "score": 0.7474,
+     "passage": "Exact search computes the distance from the query to every eligible chunk and sorts the results. It is slower on large tables, but it is the correct baseline be"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 3,
+     "section": "Hash joins",
+     "score": 0.761,
+     "passage": "A hash join builds a hash table on the smaller input and probes it with each row of the larger input. It is usually the fastest choice for large equality joins "
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 4,
+     "section": "Merge joins",
+     "score": 0.7973,
+     "passage": "A merge join sorts both inputs on the join attribute and scans them in step. It is attractive when the inputs are already sorted, for example because they come "
+    }
+   ],
+   "hnsw": [
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 1,
+     "section": "Steps of query processing",
+     "score": 0.5428,
+     "passage": "A query is parsed, translated into relational algebra, optimized into an execution plan, and then evaluated. The plan chooses an access path for every table and"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 2,
+     "section": "Nested-loop joins",
+     "score": 0.7059,
+     "passage": "A nested-loop join compares every row of the outer input with every row of the inner input. It is simple and works for any join condition, and with an index on "
+    },
+    {
+     "doc": "Vector Search with pgvector",
+     "chunk": 4,
+     "section": "Exact search",
+     "score": 0.7474,
+     "passage": "Exact search computes the distance from the query to every eligible chunk and sorts the results. It is slower on large tables, but it is the correct baseline be"
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 3,
+     "section": "Hash joins",
+     "score": 0.761,
+     "passage": "A hash join builds a hash table on the smaller input and probes it with each row of the larger input. It is usually the fastest choice for large equality joins "
+    },
+    {
+     "doc": "Query Processing and Join Algorithms",
+     "chunk": 4,
+     "section": "Merge joins",
+     "score": 0.7973,
+     "passage": "A merge join sorts both inputs on the join attribute and scans them in step. It is attractive when the inputs are already sorted, for example because they come "
+    }
+   ]
+  },
+  "overlap@5": "5/5",
+  "overlap@10": "10/10",
+  "sensitivity": {
+   "ef=10": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=40 no-iter": {
+    "returned": 10,
+    "overlap": 10,
+    "exact": 10
+   },
+   "ef=10 no-iter": {
+    "returned": 2,
+    "overlap": 2,
+    "exact": 10
+   }
+  }
+ }
+]

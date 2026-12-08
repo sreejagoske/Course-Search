@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ d.title }} · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><p class="overline">{{ d.course_code }}, {{ d.doc_type|doctype }}</p><h1>{{ d.title }}</h1></div>
+{% if can_edit %}<a class="btn secondary" href="{{ url_for('doc_manage', doc_id=d.doc_id) }}">Manage this document</a>{% endif %}</div>
+<div class="docmeta">
+ <span><span class="pill {{ d.ingestion_status }}">{{ d.ingestion_status }}</span></span>
+ <span>source: <b>{{ d.source_ref }}</b></span><span>uploaded by <b>{{ d.uploader }}</b></span><span>updated <b>{{ d.updated_at|ts }}</b></span>
+ <span><b>{{ d.chunk_count }}</b> passages</span>
+ <span>average rating <b>{{ d.avg_rating if d.avg_rating is not none else '–' }}</b>{% if d.feedback_count %} from {{ d.feedback_count }} review{{ '' if d.feedback_count == 1 else 's' }}{% endif %}</span>
+ <span>topics: {% for t in topics %}<a class="tag" href="{{ url_for('browse', topic=t.name) }}">{{ t.name }}</a>{% else %}none{% endfor %}</span>
+</div>
+{% if hit %}<div class="flash info">Showing retrieved passage {{ hit.chunk_no }} (section “{{ hit.section_label }}”, characters {{ hit.char_start }}–{{ hit.char_end }}) highlighted below. <a href="#hit">Jump to it</a>.</div>{% endif %}
+<div class="doclayout">
+<div><div class="source">{{ body }}</div></div>
+<aside class="side">
+{% if g.user.role == 'student' %}
+<div class="card flat" style="margin:0">
+ {% if is_saved %}<form method="post" action="{{ url_for('unsave_doc', doc_id=d.doc_id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="secondary" style="width:100%">Remove from saved</button></form><p class="hint" style="text-align:center">Saved.</p>
+ {% else %}<form method="post" action="{{ url_for('save_doc', doc_id=d.doc_id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button style="width:100%">Save document</button></form>{% endif %}
+</div>
+<form method="post" action="{{ url_for('give_feedback', doc_id=d.doc_id) }}" class="card flat" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+ <h2 style="font-size:15px;margin:0 0 4px">{{ 'Update your feedback' if my_fb else 'Rate this document' }}</h2>{% if my_fb %}<p class="hint" style="margin:0">Last saved {{ my_fb.given_at|ts }}</p>{% endif %}
+ <label for="rating">Helpfulness (1–5)</label><select id="rating" name="rating">{% for r in [5,4,3,2,1] %}<option {% if my_fb and my_fb.rating == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+ <label for="comment">Comment (optional)</label><input id="comment" type="text" name="comment" maxlength="1000" value="{{ my_fb.comment if my_fb and my_fb.comment else '' }}">
+ <div class="formfoot" style="margin-top:14px"><button style="width:100%">Save feedback</button></div></form>
+{% endif %}
+{% if chunks %}<div class="card flat chunks" style="margin:0"><h2 style="font-size:15px;margin:0 0 8px">Passages</h2>
+{% for c in chunks %}<a href="{{ url_for('doc_view', doc_id=d.doc_id, chunk=c.chunk_no) }}#hit" class="{{ 'on' if hit and hit.chunk_no == c.chunk_no }}"><span>{{ c.chunk_no }}</span>{{ c.section_label }}</a>{% endfor %}</div>{% endif %}
+</aside>
+</div>
+{% endblock %}

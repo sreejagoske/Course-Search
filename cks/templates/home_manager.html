@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Home · Course Knowledge Search{% endblock %}{% block body %}{% from "_icons.html" import icon %}
+<div class="head"><div><h1>Welcome, {{ g.user.name.split()[0] }}</h1><p class="sub">Knowledge manager home</p></div>
+<a class="btn" href="{{ url_for('doc_new') }}">Add document</a></div>
+{% set td = stats|sum(attribute='document_count') %}{% set tr = stats|sum(attribute='ready_document_count') %}{% set tc = stats|sum(attribute='chunk_count') %}
+<div class="stats">
+<div class="stat"><b>{{ stats|length }}</b><span>Assigned courses</span></div>
+<div class="stat"><b>{{ td }}</b><span>Documents</span></div>
+<div class="stat"><b>{{ tr }}</b><span>Ready</span></div>
+<div class="stat"><b>{{ tc }}</b><span>Chunks</span></div>
+<div class="stat"><b>{{ attention|length }}</b><span>Need attention</span></div>
+</div>
+<h2>Your assigned courses</h2>
+<div class="tablewrap"><table><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col" class="n">Documents</th><th scope="col" class="n">Ready</th><th scope="col" class="n">Chunks</th></tr>
+{% for s in stats %}<tr><td><a href="{{ url_for('manage') }}">{{ s.course_code }}</a></td><td>{{ s.title }}</td><td class="n">{{ s.document_count }}</td><td class="n">{{ s.ready_document_count }}</td><td class="n">{{ s.chunk_count }}</td></tr>{% endfor %}</table></div>
+{% if attention %}<h2>Needs attention</h2>
+<div class="tablewrap"><table><tr><th scope="col">Document</th><th scope="col">Course</th><th scope="col">Status</th><th scope="col">Error</th></tr>
+{% for d in attention %}<tr><td><a href="{{ url_for('doc_manage', doc_id=d.doc_id) }}">{{ d.title }}</a></td><td>{{ d.course_code }}</td><td><span class="pill {{ d.ingestion_status }}">{{ d.ingestion_status }}</span></td><td class="small mute">{{ d.ingestion_error or '' }}</td></tr>{% endfor %}</table></div>{% endif %}
+<h2 id="todo-h">What you can do</h2>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<a class="tile" href="{{ url_for('manage') }}"><span class="pic">{{ icon('folder') }}</span><h3>Courses and documents</h3><p>Status, chunk counts and topics</p></a>
+<a class="tile" href="{{ url_for('doc_new') }}"><span class="pic">{{ icon('docplus') }}</span><h3>Add a document</h3><p>Edit, replace or delete from a document's page</p></a>
+<a class="tile" href="{{ url_for('topics_page') }}"><span class="pic">{{ icon('tag') }}</span><h3>Manage topics</h3><p>Create and tag</p></a>
+<a class="tile" href="{{ url_for('reports') }}"><span class="pic">{{ icon('chart') }}</span><h3>Reports</h3><p>Usage and feedback for your courses</p></a>
+<a class="tile" href="{{ url_for('search_view') }}"><span class="pic">{{ icon('search') }}</span><h3>Search</h3><p>and <span class="link">your search history</span></p></a>
+</div>
+{% endblock %}

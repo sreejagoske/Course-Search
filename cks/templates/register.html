@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Register · Course Knowledge Search{% endblock %}{% block body %}
+<div class="mid" style="margin:0 auto">
+<div class="head"><div><h1 id="reg-h">Student registration</h1><p class="sub">Knowledge manager accounts are created by the instructor and cannot be requested here.</p></div></div>
+<form method="post" class="card" aria-labelledby="reg-h"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p class="hint" style="margin-top:0">All account fields are required; the rest are optional.</p>
+<h2 id="reg-acc" style="font-size:15px;margin:12px 0 0">Account</h2>
+<label for="name">Name</label><input id="name" type="text" name="name" maxlength="100" required autocomplete="name" value="{{ f.name or '' }}">
+<label for="email">Email</label><input id="email" type="email" name="email" maxlength="255" required autocomplete="email" value="{{ f.email or '' }}">
+<div class="row" style="margin-top:14px"><div><label for="password">Password</label><input id="password" type="password" name="password" minlength="8" maxlength="128" required autocomplete="new-password" aria-describedby="pw-hint"></div>
+<p id="pw-hint" class="hint" style="margin:4px 0 0">At least 8 characters.</p></div>
+<div><label for="password2">Repeat password</label><input id="password2" type="password" name="password2" minlength="8" maxlength="128" required autocomplete="new-password"></div></div>
+<h2 style="font-size:15px;margin:28px 0 0">Optional details</h2>
+<div class="row" style="margin-top:10px"><div><label for="phone1">Phone</label><input id="phone1" type="text" name="phone1" maxlength="20" autocomplete="tel" inputmode="tel" value="{{ f.phone1 or '' }}"></div>
+<div><label for="phone2">Second phone</label><input id="phone2" type="text" name="phone2" maxlength="20" inputmode="tel" value="{{ f.phone2 or '' }}"></div></div>
+<div class="row" style="margin-top:14px"><div style="flex:0 1 120px"><label for="building_number">Building no.</label><input id="building_number" type="text" name="building_number" maxlength="10" value="{{ f.building_number or '' }}"></div>
+<div><label for="street">Street</label><input id="street" type="text" name="street" maxlength="100" autocomplete="address-line1" value="{{ f.street or '' }}"></div></div>
+<div class="row" style="margin-top:14px"><div><label for="city">City</label><input id="city" type="text" name="city" maxlength="60" autocomplete="address-level2" value="{{ f.city or '' }}"></div>
+<div style="flex:0 1 90px"><label for="state">State</label><input id="state" type="text" name="state" maxlength="2" autocomplete="address-level1" value="{{ f.state or '' }}"></div>
+<div style="flex:0 1 110px"><label for="zip_code">ZIP</label><input id="zip_code" type="text" name="zip_code" maxlength="5" autocomplete="postal-code" inputmode="numeric" value="{{ f.zip_code or '' }}"></div></div>
+<div class="formfoot"><button>Create account</button><span class="mute small">Already registered? <a class="link" href="{{ url_for('login') }}">Log in</a></span></div></form>
+</div>
+{% endblock %}

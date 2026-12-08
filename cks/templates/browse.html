@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Browse · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Browse documents</h1><p class="sub">{{ docs|length }} published document{{ '' if docs|length == 1 else 's' }}{% if course %} in {{ course }}{% endif %}{% if topic %} tagged {{ topic }}{% endif %}.</p></div>
+<form method="get" class="row" style="flex:0 1 520px">
+ <div><label for="course">Course</label><select id="course" name="course"><option value="">All courses</option>
+  {% for c in courses %}<option value="{{ c.course_code }}" {% if course == c.course_code %}selected{% endif %}>{{ c.course_code }} – {{ c.title }}</option>{% endfor %}</select></div>
+ <div><label for="topic">Topic</label><select id="topic" name="topic"><option value="">All topics</option>
+  {% for t in topics %}<option {% if topic == t.name %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+ <div style="flex:0 0 auto"><button>Show</button></div></form></div>
+<div class="tablewrap"><table><tr><th scope="col">Title</th><th scope="col">Course</th><th scope="col">Type</th><th scope="col">Topics</th><th scope="col" class="n">Passages</th><th scope="col" class="n">Avg rating</th></tr>
+{% for d in docs %}<tr><td><a href="{{ url_for('doc_view', doc_id=d.doc_id) }}"><b style="font-weight:560">{{ d.title }}</b></a><div class="small mute">{{ d.source_ref }}</div></td><td>{{ d.course_code }}</td><td>{{ d.doc_type|doctype }}</td>
+<td>{% if d.topics %}{% for t in d.topics.split(', ') %}<a class="tag" href="{{ url_for('browse', topic=t) }}">{{ t }}</a>{% endfor %}{% endif %}</td><td class="n">{{ d.chunk_count }}</td><td class="n">{{ d.avg_rating if d.avg_rating is not none else '–' }}{% if d.feedback_count %} <span class="mute">({{ d.feedback_count }})</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6"><div class="empty" style="border:0">No published documents match these filters.</div></td></tr>{% endfor %}</table></div>
+{% endblock %}

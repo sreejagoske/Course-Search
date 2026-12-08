@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Error {{ code }} · Course Knowledge Search{% endblock %}{% block body %}
+<div class="narrow" style="text-align:center;margin-top:40px">
+<p class="mute" style="font-size:64px;font-weight:650;letter-spacing:-.05em;margin:0;line-height:1">{{ code }}</p>
+<h1 style="font-size:26px">Error {{ code }}</h1><div class="flash error" style="text-align:left">{{ message }}</div>
+<a class="btn secondary" href="{{ url_for('home') if g.user else url_for('index') }}">Back to the home page</a>
+</div>
+{% endblock %}

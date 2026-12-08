@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Reports · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Reports for your courses</h1><p class="sub">Content, usage and feedback. Query text and searcher identities are never shown.</p></div></div>
+{% set tq = searches|sum(attribute='searches') %}{% set tz = searches|sum(attribute='zero_result') %}
+<div class="stats">
+<div class="stat"><b>{{ stats|sum(attribute='document_count') }}</b><span>Documents</span></div>
+<div class="stat"><b>{{ stats|sum(attribute='chunk_count') }}</b><span>Chunks</span></div>
+<div class="stat"><b>{{ stats|sum(attribute='failed_count') + stats|sum(attribute='pending_count') }}</b><span>Pending or failed</span></div>
+<div class="stat"><b>{{ tq }}</b><span>Course-filtered searches</span></div>
+<div class="stat"><b>{{ tz }}</b><span>Zero-result searches</span></div>
+</div>
+<h2>Documents and chunks</h2>
+<div class="tablewrap"><table><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col" class="n">Documents</th><th scope="col" class="n">Ready</th><th scope="col" class="n">Pending</th><th scope="col" class="n">Failed</th><th scope="col" class="n">Chunks</th></tr>
+{% for s in stats %}<tr><td>{{ s.course_code }}</td><td>{{ s.title }}</td><td class="n">{{ s.document_count }}</td><td class="n">{{ s.ready_document_count }}</td><td class="n">{{ s.pending_count }}</td><td class="n">{{ s.failed_count }}</td><td class="n">{{ s.chunk_count }}</td></tr>{% endfor %}</table></div>
+<h2>Searches by course and method</h2>
+<p class="mute small">Counts searches filtered to one of your courses. Query text and searcher identities are not shown.</p>
+<div class="tablewrap"><table><tr><th scope="col">Course</th><th scope="col">Method</th><th scope="col" class="n">Searches</th><th scope="col" class="n">Avg results</th><th scope="col" class="n">Zero-result</th><th scope="col" class="n">Avg embed ms</th><th scope="col" class="n">Avg retrieval ms</th></tr>
+{% for s in searches %}<tr><td>{{ s.course_code }}</td><td>{{ MODE_LABEL[s.search_mode] }}</td><td class="n">{{ s.searches }}</td><td class="n">{{ s.avg_results }}</td><td class="n">{{ s.zero_result }}</td><td class="n">{{ s.avg_embed_ms if s.avg_embed_ms is not none else '–' }}</td><td class="n">{{ s.avg_retrieval_ms }}</td></tr>
+{% else %}<tr><td colspan="7"><div class="empty" style="border:0">No course-filtered searches yet.</div></td></tr>{% endfor %}</table></div>
+<div class="grid2">
+<div><h2>Document feedback</h2>
+<div class="tablewrap"><table><tr><th scope="col">Course</th><th scope="col">Document</th><th scope="col" class="n">Chunks</th><th scope="col" class="n">Feedback</th><th scope="col" class="n">Avg rating</th></tr>
+{% for d in docfb %}<tr><td class="small">{{ d.course_code }}</td><td><a href="{{ url_for('doc_manage', doc_id=d.doc_id) }}">{{ d.title }}</a></td><td class="n">{{ d.chunk_count }}</td><td class="n">{{ d.feedback_count }}</td><td class="n">{{ d.avg_rating if d.avg_rating is not none else '–' }}</td></tr>{% endfor %}</table></div></div>
+<div><h2>Recent comments</h2>
+<div class="tablewrap"><table><tr><th scope="col">When</th><th scope="col">Document</th><th scope="col" class="n">Rating</th><th scope="col">Comment</th></tr>
+{% for c in comments %}<tr><td class="small mute" style="white-space:nowrap">{{ c.given_at|ts }}</td><td>{{ c.title }}<div class="small mute">{{ c.course_code }}</div></td><td class="n">{{ c.rating }}</td><td>{{ c.comment or '–' }}</td></tr>{% else %}<tr><td colspan="4"><div class="empty" style="border:0">No feedback yet.</div></td></tr>{% endfor %}</table></div></div>
+</div>
+{% endblock %}

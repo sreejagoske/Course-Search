@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ d.title }} · Manage · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><p class="overline">{{ d.course_code }}, {{ d.doc_type|doctype }}</p><h1>{{ d.title }}</h1></div></div>
+<div class="docmeta">
+ <span><span class="pill {{ d.ingestion_status }}">{{ d.ingestion_status }}</span></span>
+ <span><b>{{ d.chunk_count }}</b> chunks</span><span>{{ d.source_ref }}</span><span>updated <b>{{ d.updated_at|ts }}</b></span>
+ <span>topics: {% for t in topics %}<span class="tag">{{ t.name }}</span>{% else %}none{% endfor %}</span>
+</div>
+{% if d.ingestion_status == 'failed' %}<div class="flash error">Ingestion failed: {{ d.ingestion_error }}</div>{% endif %}
+<div class="actions">
+{% if d.ingestion_status == 'ready' %}<a class="btn secondary" href="{{ url_for('doc_view', doc_id=d.doc_id) }}">Open as readers see it</a>{% endif %}
+<a class="btn" href="{{ url_for('doc_edit', doc_id=d.doc_id) }}">Edit metadata / replace content</a>
+{% if d.ingestion_status != 'ready' %}<form method="post" action="{{ url_for('doc_retry', doc_id=d.doc_id) }}" class="inline actions" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if demo %}<select name="simulate" aria-label="Demo failure"><option value="">No failure</option><option value="embed">Simulate embedding failure</option></select>{% endif %}
+<button>Retry ingestion</button></form>{% endif %}
+</div>
+<h2>Chunks</h2>
+<div class="tablewrap"><table><tr><th scope="col" class="n">#</th><th scope="col">Section</th><th scope="col">Characters</th><th scope="col">Start of passage</th></tr>
+{% for c in chunks %}<tr><td class="n">{{ c.chunk_no }}</td><td style="white-space:nowrap">{{ c.section_label }}</td><td class="small mute" style="white-space:nowrap">{{ c.char_start }}–{{ c.char_end }}</td><td class="small">{{ c.preview }}…</td></tr>
+{% else %}<tr><td colspan="4"><div class="empty" style="border:0">No chunks (the document is not published).</div></td></tr>{% endfor %}</table></div>
+<form method="post" action="{{ url_for('doc_delete', doc_id=d.doc_id) }}" class="card danger-zone"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<strong>Delete this document</strong><p class="small mute" style="margin:4px 0 10px">Also removes its chunks, topic links, students' saved links and feedback.</p>
+<label style="font-weight:500;margin:0"><input type="checkbox" required> I understand this cannot be undone</label><div class="formfoot" style="margin-top:12px"><button class="danger">Delete document</button></div></form>
+{% endblock %}

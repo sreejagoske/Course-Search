@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}Accessibility · Course Knowledge Search{% endblock %}{% block body %}
+<div class="mid">
+<div class="head"><div><h1>Accessibility</h1><p class="sub">Course Knowledge Search is built to work with a keyboard, a screen reader, zoom, dark mode and reduced motion. It targets WCAG 2.1 level AA.</p></div></div>
+
+<div class="card">
+<h2 style="margin-top:0">What the site supports</h2>
+<ul class="a11y-list">
+<li><b>Keyboard only.</b> Every page works without a mouse. A “Skip to main content” link appears on the first <kbd>Tab</kbd>. Focus is always shown with a clear blue ring.</li>
+<li><b>Screen readers.</b> Pages use proper landmarks (header, navigation, main, footer), headings in order and labelled form fields. The current page is announced in the menu. Search results are announced as a count, and success or error messages are read out when they appear.</li>
+<li><b>Forms.</b> Every field has a visible label. Errors are announced and linked to the field they belong to. Browsers can autofill your name, email and address.</li>
+<li><b>Colour and contrast.</b> Text meets at least 4.5:1 contrast in both light and dark mode. Status is never shown by colour alone: each label also has text, and links in sentences are underlined.</li>
+<li><b>Dark mode.</b> Follows your system setting automatically.</li>
+<li><b>Reduced motion.</b> If your system asks for less motion, animations and transitions are turned off.</li>
+<li><b>Zoom and small screens.</b> Pages reflow down to 320px wide and stay usable at 200% zoom; wide tables scroll sideways instead of cutting off.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Keyboard shortcuts</h2>
+<p class="mute">Single-key shortcuts are ignored while you are typing in a field. Press <kbd>?</kbd> on any page to see them.</p>
+<div class="tablewrap" style="box-shadow:none">
+<table><caption class="sr-only">Keyboard shortcuts</caption>
+<tr><th scope="col">Action</th><th scope="col">Keys</th></tr>
+<tr><td>Focus the search box (or open Search)</td><td><kbd>/</kbd></td></tr>
+<tr><td>Move between search results</td><td><kbd>j</kbd> <kbd>k</kbd> or <kbd>↓</kbd> <kbd>↑</kbd></td></tr>
+<tr><td>Open the focused result</td><td><kbd>Enter</kbd></td></tr>
+<tr><td>Go to Home · Search · Ask · Browse · Saved</td><td><kbd>g</kbd> then <kbd>h</kbd> · <kbd>s</kbd> · <kbd>a</kbd> · <kbd>b</kbd> · <kbd>v</kbd></td></tr>
+<tr><td>Go to My courses · Add a document (managers)</td><td><kbd>g</kbd> then <kbd>m</kbd> · <kbd>n</kbd></td></tr>
+<tr><td>Show all shortcuts</td><td><kbd>?</kbd></td></tr>
+<tr><td>Close a dialog, leave a text field</td><td><kbd>Esc</kbd></td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">How this was checked</h2>
+<p>Every page, logged out, as a student and as a manager, in both light and dark mode, was tested with the axe-core accessibility engine (WCAG 2.1 A and AA rules plus best practices), and by hand with the keyboard only.</p>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ 'Add document' if mode == 'new' else 'Edit document' }} · Course Knowledge Search{% endblock %}{% block body %}
+<div class="mid" style="margin:0 auto">
+<div class="head"><div><h1>{{ 'Add a document' if mode == 'new' else 'Edit “' ~ d.title ~ '”' }}</h1>
+{% if mode == 'new' %}<p class="sub">It is split into passages, embedded and published in one step. If anything fails, it stays unpublished and you can retry.</p>{% endif %}</div></div>
+{% if mode == 'edit' %}<div class="flash info">{{ d.course_code }} · status {{ d.ingestion_status }}. Changing only title, type, source or topics saves immediately without re-embedding (they are not part of the embedded text). Changing the source text re-chunks and re-embeds the document; the old version stays published until the new one is completely ready.</div>{% endif %}
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode == 'new' %}<label for="course_id">Course (only your assigned courses)</label><select id="course_id" name="course_id">
+{% for c in courses %}<option value="{{ c.course_id }}" {% if f.course_id|string == c.course_id|string %}selected{% endif %}>{{ c.course_code }} – {{ c.title }}</option>{% endfor %}</select>{% endif %}
+<label for="title">Title</label><input id="title" type="text" name="title" maxlength="200" required value="{{ f.title or '' }}">
+<div class="row" style="margin-top:14px"><div style="flex:0 1 200px"><label for="doc_type">Type</label><select id="doc_type" name="doc_type">{% for t in DOC_TYPES %}<option value="{{ t }}" {% if f.doc_type == t %}selected{% endif %}>{{ t|doctype }}</option>{% endfor %}</select></div>
+<div><label for="source_ref">Source reference</label><input id="source_ref" type="text" name="source_ref" maxlength="300" required value="{{ f.source_ref or '' }}"></div></div>
+<label>Topics</label><div class="checks">{% for t in topics %}<label><input type="checkbox" name="topics" value="{{ t.topic_id }}" {% if t.topic_id in sel_topics %}checked{% endif %}>{{ t.name }}</label>{% endfor %}</div>
+<label for="source_text">Source text</label><textarea id="source_text" name="source_text" required placeholder="## First section&#10;Write or paste the text here.">{{ f.source_text or '' }}</textarea>
+<p class="hint">Plain text. Lines starting with “## ” begin a new section; each passage keeps its section name.</p>
+{% if demo %}<div class="demo"><label for="simulate">Demo only: simulate a failure</label><select id="simulate" name="simulate"><option value="">No failure</option><option value="embed">Embedding fails (before any database change)</option><option value="db">Database step fails (inside the transaction)</option></select></div>{% endif %}
+<div class="formfoot"><button>{{ 'Ingest and publish' if mode == 'new' else 'Save changes' }}</button>
+<a class="btn secondary" href="{{ url_for('doc_manage', doc_id=d.doc_id) if mode == 'edit' else url_for('manage') }}">Cancel</a></div></form>
+</div>
+{% endblock %}

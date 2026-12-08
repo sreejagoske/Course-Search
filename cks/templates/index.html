@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block body %}{% from "_icons.html" import icon %}
+<section class="hero" aria-labelledby="hero-h">
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>
+  <div class="frame inner" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1 id="hero-h">Find course material by meaning</h1>
+    <p class="sub">Ask a question in your own words. The reading room returns the passages from your course notes that answer it, even when they are written differently.</p>
+    <div class="cta"><a class="btn light" href="{{ url_for('register') }}">Register as a student</a><a class="serif-link" href="{{ url_for('login') }}">Log in</a></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="modes-h">
+  <h2 id="modes-h">Three ways to search</h2>
+  <div class="grid3 gallery">
+    <div class="tile"><span class="pic">{{ icon('keyword') }}</span><h3>Keyword</h3><p>Matches the exact words in your notes. Best when you know the term.</p></div>
+    <div class="tile"><span class="pic">{{ icon('vector') }}</span><h3>Exact vector</h3><p>Compares the meaning of your question with every passage.</p></div>
+    <div class="tile"><span class="pic">{{ icon('graph') }}</span><h3>HNSW</h3><p>Walks a graph of similar passages instead of reading all of them.</p></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="courses-h">
+  <h2 id="courses-h">Courses</h2>
+  <div class="grid3 gallery courses">
+  {% for c in courses %}<div class="tile"><span class="pic"><span class="num">{{ c.course_code.split()[-1] }}</span></span><h3>{{ c.title }}</h3><p>{{ c.description or '' }}</p></div>{% endfor %}
+  </div>
+  <p class="closing">Course content, search and history need an account. <a href="{{ url_for('login') }}">Log in</a> or <a href="{{ url_for('register') }}">register as a student</a>.</p>
+</section>
+{% endblock %}

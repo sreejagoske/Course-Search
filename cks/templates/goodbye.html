@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Logged out · Course Knowledge Search{% endblock %}{% block body %}
+<div class="narrow" style="text-align:center;margin-top:60px">
+<div class="logo-big" aria-hidden="true">{% include "_logo.html" %}</div>
+<h1>Goodbye{% if name %}, {{ name }}{% endif %}</h1>
+<p class="sub" style="margin:0 auto 24px">You have been logged out and your session was ended.</p>
+<a class="btn" href="{{ url_for('login') }}">Log in again</a>
+</div>
+{% endblock %}

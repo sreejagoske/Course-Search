@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Log in · Course Knowledge Search{% endblock %}{% block body %}
+<div class="narrow">
+<form method="post" class="card authcard"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h1>Log in</h1><p class="sub" style="margin-bottom:20px">Welcome back. Use your course account.</p>
+<label for="email">Email</label><input id="email" type="email" name="email" required value="{{ email }}" autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="current-password">
+<div class="formfoot"><button style="width:100%">Log in</button></div></form>
+<p class="auth-foot">No account? <a class="link" href="{{ url_for('register') }}">Register as a student</a>.</p>
+</div>
+{% endblock %}

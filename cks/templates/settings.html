@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Settings · Course Knowledge Search{% endblock %}{% block body %}
+<div class="narrow" style="max-width:520px">
+<div class="head"><div><h1>Settings</h1><p class="sub">Defaults for the search box.</p></div></div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="default_mode">Default search method</label><select id="default_mode" name="default_mode">
+{% for m in ['keyword','exact','hnsw','hybrid'] %}<option value="{{ m }}" {% if s.default_mode == m %}selected{% endif %}>{{ MODE_LABEL[m] }}</option>{% endfor %}</select>
+<label for="default_k">Default number of results</label><select id="default_k" name="default_k">
+{% for k in [5,10] %}<option {% if s.default_k == k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+<label style="font-weight:500;margin-top:18px"><input type="checkbox" name="email_notifications" {% if s.email_notifications %}checked{% endif %}> Email notifications</label>
+<div class="formfoot"><button>Save settings</button></div></form>
+</div>
+{% endblock %}

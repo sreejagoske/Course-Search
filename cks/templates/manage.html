@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}My courses · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Your assigned courses</h1><p class="sub">Documents, ingestion status and topics for the courses you manage.</p></div>
+<a class="btn" href="{{ url_for('doc_new') }}">Add a document</a></div>
+{% for c in courses %}
+<div class="course-h"><h2>{{ c.course_code }} – {{ c.title }}</h2><span class="mute small">{{ by_course[c.course_id]|length }} documents</span></div>
+<div class="tablewrap"><table><tr><th scope="col">Document</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col" class="n">Chunks</th><th scope="col">Topics</th><th scope="col" class="n">Rating</th><th scope="col">Updated</th></tr>
+{% for d in by_course[c.course_id] %}<tr><td><a href="{{ url_for('doc_manage', doc_id=d.doc_id) }}"><b style="font-weight:560">{{ d.title }}</b></a></td><td>{{ d.doc_type|doctype }}</td>
+<td><span class="pill {{ d.ingestion_status }}">{{ d.ingestion_status }}</span>{% if d.ingestion_error %}<div class="small mute">{{ d.ingestion_error }}</div>{% endif %}</td>
+<td class="n">{{ d.chunk_count }}</td><td>{% if d.topics %}{% for t in d.topics.split(', ') %}<span class="tag">{{ t }}</span>{% endfor %}{% else %}–{% endif %}</td><td class="n">{{ d.avg_rating if d.avg_rating is not none else '–' }}</td><td class="small mute" style="white-space:nowrap">{{ d.updated_at|ts }}</td></tr>
+{% else %}<tr><td colspan="7"><div class="empty" style="border:0">No documents in this course yet.</div></td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty">You are not assigned to any course.</div>{% endfor %}
+{% endblock %}

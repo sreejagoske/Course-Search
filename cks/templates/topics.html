@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Topics · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Topics</h1><p class="sub">Create topics and tag documents in your courses.</p></div>
+<form method="post" class="row" style="flex:0 1 460px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="create">
+<div><label for="name">New topic (normalized to lower case with hyphens)</label><input id="name" type="text" name="name" maxlength="60" required placeholder="e.g. Query Optimization"></div><div style="flex:0 0 auto"><button>Create topic</button></div></form></div>
+<div class="checks" style="margin-bottom:8px">{% for t in topics %}<span class="tag" style="font-size:13px;padding:4px 12px">{{ t.name }} <span class="mute">{{ t.my_docs }}/{{ t.all_docs }}</span></span>{% endfor %}</div>
+<p class="hint" style="margin-bottom:8px">Numbers: documents in your courses / documents overall.</p>
+<div class="tablewrap" style="display:none"><table><tr><th scope="col">Topic</th><th scope="col" class="n">Documents in your courses</th><th scope="col" class="n">Documents overall</th></tr>
+{% for t in topics %}<tr><td>{{ t.name }}</td><td class="n">{{ t.my_docs }}</td><td class="n">{{ t.all_docs }}</td></tr>{% endfor %}</table></div>
+<h2>Tag documents in your courses</h2>
+<div class="tablewrap"><table><tr><th scope="col">Document</th><th scope="col">Course</th><th scope="col">Topics</th><th scope="col">Add topic</th></tr>
+{% for d in docs %}<tr><td><b style="font-weight:560">{{ d.title }}</b></td><td>{{ d.course_code }}</td>
+<td>{% for tid in d.tids %}<form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="unlink"><input type="hidden" name="doc_id" value="{{ d.doc_id }}"><input type="hidden" name="topic_id" value="{{ tid }}"><button class="secondary sm" aria-label="Remove topic {{ names[tid] }} from {{ d.title }}" style="margin:2px 4px 2px 0">{{ names[tid] }} <span aria-hidden="true">×</span></button></form>{% endfor %}</td>
+<td><form method="post" class="inline row" style="flex-wrap:nowrap;gap:6px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="link"><input type="hidden" name="doc_id" value="{{ d.doc_id }}">
+<select name="topic_id" aria-label="Topic for {{ d.title }}" style="min-width:150px;padding:6px 30px 6px 10px;font-size:13px">{% for t in topics if t.topic_id not in d.tids %}<option value="{{ t.topic_id }}">{{ t.name }}</option>{% endfor %}</select> <button class="sm" aria-label="Add topic to {{ d.title }}">Add</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

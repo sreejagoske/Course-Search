@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Course Knowledge Search{% endblock %}</title>
+<link rel="preload" href="{{ url_for('static', filename='fonts/TenorSans-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/EBGaramond-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% set ep = request.endpoint %}{% from "_icons.html" import icon %}
+<header class="top" id="top">
+  <div class="in">
+    <div class="util">
+      {% if g.user %}<span class="role">{{ 'Student' if g.user.role == 'student' else 'Knowledge manager' }}</span><span class="nm">{{ g.user.name }}</span>
+      {% else %}<span class="role">CS-GY 6083</span><a href="{{ url_for('accessibility') }}">Accessibility</a>{% endif %}
+    </div>
+    <a class="brand" href="{{ url_for('home') if g.user else url_for('index') }}" aria-label="Course Knowledge Search, home"><span class="flake" aria-hidden="true">{{ icon('flake', 22) }}</span><span class="wm" aria-hidden="true">Course Knowledge Search</span></a>
+    {% if g.user %}
+    <div class="who">
+      <a class="ic" href="{{ url_for('settings') }}" aria-label="Settings">{{ icon('person', 26) }}</a>
+      <span class="avatar sr-only">{{ (g.user.name.split()|map('first')|join(''))[:2]|upper }}</span>
+      <span class="sr-only">Signed in as {{ g.user.name }}, {{ 'student' if g.user.role == 'student' else 'knowledge manager' }}.</span>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="textlink">Log out</button></form>
+    </div>
+    {% else %}
+    <div class="who"><a class="textlink" href="{{ url_for('login') }}">Log in</a><a class="textlink" href="{{ url_for('register') }}">Register</a></div>
+    {% endif %}
+  </div>
+  {% if g.user %}
+  <nav class="nav" aria-label="Main"><div class="nav-in">
+    {% if g.user.role == 'student' %}
+      {% set links = [('home','Home'),('search_view','Search'),('ask','Ask'),('browse','Browse'),('saved_list','Saved'),('history','History'),('settings','Settings')] %}
+    {% else %}
+      {% set links = [('home','Home'),('manage','My courses'),('doc_new','Add document'),('topics_page','Topics'),('reports','Reports'),('search_view','Search'),('ask','Ask'),('history','History'),('settings','Settings')] %}
+    {% endif %}
+    {% for e, label in links %}<a href="{{ url_for(e) }}" class="{{ 'on' if ep == e }}"{% if ep == e %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    <span class="divider" aria-hidden="true"></span><a class="ic" href="{{ url_for('search_view') }}" aria-label="Search">{{ icon('search', 22) }}</a>
+  </div></nav>
+  {% endif %}
+</header>
+<main id="main" tabindex="-1">
+<div id="messages">
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}" role="{{ 'alert' if cat == 'error' else 'status' }}">{{ msg }}</div>{% endfor %}
+</div>
+{% block body %}{% endblock %}
+</main>
+<footer class="foot"><div class="foot-in">
+  <div class="foot-cols">
+    <div><h2>{{ icon('access', 30) }}<span>Accessibility</span></h2><p>Keyboard, screen reader and reduced-motion friendly. <a href="{{ url_for('accessibility') }}">Accessibility</a></p></div>
+    <div><h2>{{ icon('keyboard', 30) }}<span>Shortcuts</span></h2><p>From any page, press <kbd>?</kbd> for keyboard shortcuts.</p></div>
+    <div><h2>{{ icon('columns', 30) }}<span>The course</span></h2><p>Course Knowledge Search · CS-GY 6083 Part 3. PostgreSQL 16 and pgvector.</p></div>
+  </div>
+  <p class="foot-note">{{ icon('flake', 14) }} Season&#8217;s greetings from the reading room {{ icon('flake', 14) }}</p>
+</div></footer>
+<dialog class="kbd" id="kbd" aria-labelledby="kbd-h">
+  <div class="in">
+    <h2 id="kbd-h">Keyboard shortcuts</h2>
+    <dl>
+      <dt>Focus the search box (or open Search)</dt><dd><kbd>/</kbd></dd>
+      {% if g.user %}<dt>Go to Home</dt><dd><kbd>g</kbd><kbd>h</kbd></dd>
+      <dt>Go to Search</dt><dd><kbd>g</kbd><kbd>s</kbd></dd>
+      <dt>Go to Ask</dt><dd><kbd>g</kbd><kbd>a</kbd></dd>
+      {% if g.user.role == 'student' %}<dt>Go to Browse</dt><dd><kbd>g</kbd><kbd>b</kbd></dd><dt>Go to Saved</dt><dd><kbd>g</kbd><kbd>v</kbd></dd>
+      {% else %}<dt>Go to My courses</dt><dd><kbd>g</kbd><kbd>m</kbd></dd><dt>Add a document</dt><dd><kbd>g</kbd><kbd>n</kbd></dd>{% endif %}{% endif %}
+      <dt>Next / previous search result</dt><dd><kbd>j</kbd><kbd>k</kbd></dd>
+      <dt>Open the focused result</dt><dd><kbd>Enter</kbd></dd>
+      <dt>Show this list</dt><dd><kbd>?</kbd></dd>
+      <dt>Close this list</dt><dd><kbd>Esc</kbd></dd>
+    </dl>
+    <p class="hint">Single-key shortcuts are ignored while you are typing in a field.</p>
+    <form method="dialog"><button class="secondary close">Close</button></form>
+  </div>
+</dialog>
+</body></html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Home · Course Knowledge Search{% endblock %}{% block body %}{% from "_icons.html" import icon %}
+<div class="head"><div><h1>Welcome, {{ g.user.name.split()[0] }}</h1>
+<p class="sub">Student home · default method {{ MODE_LABEL[settings.default_mode] }}, k = {{ settings.default_k }} · <a class="link" href="{{ url_for('settings') }}">change</a></p></div></div>
+{% set p = None %}{% include "_searchform.html" %}
+<div class="grid2">
+<div><div class="course-h" style="margin-top:0"><h2>Recently saved</h2>{% if saved %}<a class="link small" href="{{ url_for('saved_list') }}">All saved documents</a>{% endif %}</div>
+{% if saved %}<div class="list">{% for s in saved %}<a href="{{ url_for('doc_view', doc_id=s.doc_id) }}"><span class="t">{{ s.title }}</span><span class="m">{{ s.course_code }} · {{ s.saved_at|ts }}</span></a>{% endfor %}</div>
+{% else %}<div class="empty">Nothing saved yet.</div>{% endif %}</div>
+<div><div class="course-h" style="margin-top:0"><h2>Recent searches</h2>{% if recent %}<a class="link small" href="{{ url_for('history') }}">Full search history</a>{% endif %}</div>
+{% if recent %}<div class="list">{% for r in recent %}<a href="{{ url_for('search_view', q=r.query_text, mode=r.search_mode, course=r.course_filter or '', topic=r.topic_filter or '') }}"><span class="t">{{ r.query_text }}</span><span class="m">{{ r.search_mode }} · {{ r.searched_at|ts }}</span></a>{% endfor %}</div>
+{% else %}<div class="empty">No searches yet.</div>{% endif %}</div>
+</div>
+<h2 id="todo-h">What you can do</h2>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<a class="tile" href="{{ url_for('search_view') }}"><span class="pic">{{ icon('search') }}</span><h3>Search</h3><p>Keyword, exact vector or HNSW, filtered by course and topic</p></a>
+<a class="tile" href="{{ url_for('browse') }}"><span class="pic">{{ icon('book') }}</span><h3>Browse documents</h3><p>By course or topic</p></a>
+<a class="tile" href="{{ url_for('saved_list') }}"><span class="pic">{{ icon('bookmark') }}</span><h3>Saved documents</h3><p>Rate a document from its page</p></a>
+<a class="tile" href="{{ url_for('history') }}"><span class="pic">{{ icon('clock') }}</span><h3>Search history</h3><p>Your queries, methods and timings</p></a>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+A. Exact cosine search (baseline, no HNSW)
+query: What happens to committed work if the server crashes?
+Sort (actual time=0.543..0.547 rows=5 loops=1)
+  Sort Key: h.score, ch.doc_id, ch.chunk_no
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=302
+  CTE hits
+    ->  Limit (actual time=0.473..0.476 rows=5 loops=1)
+          Buffers: shared hit=281
+          InitPlan 1 (returns $0)
+            ->  Seq Scan on embedding_model (actual time=0.003..0.003 rows=1 loops=1)
+                  Filter: is_active
+                  Buffers: shared hit=1
+          InitPlan 2 (returns $1)
+            ->  Hash Join (actual time=0.010..0.029 rows=32 loops=1)
+                  Hash Cond: (d_1.course_id = c_1.course_id)
+                  Buffers: shared hit=7
+                  ->  Seq Scan on document d_1 (actual time=0.001..0.013 rows=32 loops=1)
+                        Filter: ((ingestion_status)::text = 'ready'::text)
+                        Rows Removed by Filter: 2
+                        Buffers: shared hit=6
+                  ->  Hash (actual time=0.004..0.005 rows=3 loops=1)
+                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                        Buffers: shared hit=1
+                        ->  Seq Scan on course c_1 (actual time=0.001..0.001 rows=3 loops=1)
+                              Buffers: shared hit=1
+          ->  Sort (actual time=0.471..0.472 rows=5 loops=1)
+                Sort Key: ((ch_1.embedding <=> '[384 numbers]'::vector))
+                Sort Method: top-N heapsort  Memory: 25kB
+                Buffers: shared hit=281
+                ->  Seq Scan on chunk ch_1 (actual time=0.057..0.439 rows=155 loops=1)
+                      Filter: (((model_id + 0) = $0) AND ((doc_id + 0) = ANY ($1)))
+                      Buffers: shared hit=281
+  ->  Nested Loop (actual time=0.508..0.532 rows=5 loops=1)
+        Join Filter: (d.course_id = c.course_id)
+        Buffers: shared hit=302
+        ->  Nested Loop (actual time=0.505..0.526 rows=5 loops=1)
+              Join Filter: ((ch.doc_id = h.doc_id) AND (ch.chunk_no = h.chunk_no))
+              Rows Removed by Join Filter: 6
+              Buffers: shared hit=297
+              ->  Hash Join (actual time=0.492..0.499 rows=5 loops=1)
+                    Hash Cond: (d.doc_id = h.doc_id)
+                    Buffers: shared hit=287
+                    ->  Seq Scan on document d (actual time=0.003..0.008 rows=34 loops=1)
+                          Buffers: shared hit=6
+                    ->  Hash (actual time=0.478..0.478 rows=5 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=281
+                          ->  CTE Scan on hits h (actual time=0.474..0.477 rows=5 loops=1)
+                                Buffers: shared hit=281
+              ->  Bitmap Heap Scan on chunk ch (actual time=0.003..0.004 rows=2 loops=5)
+                    Recheck Cond: (doc_id = d.doc_id)
+                    Heap Blocks: exact=5
+                    Buffers: shared hit=10
+                    ->  Bitmap Index Scan on chunk_pkey (actual time=0.002..0.002 rows=4 loops=5)
+                          Index Cond: (doc_id = d.doc_id)
+                          Buffers: shared hit=5
+        ->  Seq Scan on course c (actual time=0.000..0.000 rows=1 loops=5)
+              Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.574 ms
+Execution Time: 0.605 ms
+
+B. HNSW cosine search, unfiltered
+query: What happens to committed work if the server crashes?
+Sort (actual time=0.373..0.376 rows=5 loops=1)
+  Sort Key: h.score, ch.doc_id, ch.chunk_no
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=266
+  CTE hits
+    ->  Limit (actual time=0.311..0.330 rows=5 loops=1)
+          Buffers: shared hit=236
+          InitPlan 1 (returns $0)
+            ->  Index Scan using embedding_model_one_active on embedding_model (actual time=0.004..0.005 rows=1 loops=1)
+                  Buffers: shared hit=2
+          InitPlan 2 (returns $2)
+            ->  Nested Loop (actual time=0.012..0.038 rows=32 loops=1)
+                  Buffers: shared hit=13
+                  ->  Index Scan using document_course_status_idx on document d_1 (actual time=0.004..0.015 rows=32 loops=1)
+                        Index Cond: ((ingestion_status)::text = 'ready'::text)
+                        Buffers: shared hit=9
+                  ->  Memoize (actual time=0.000..0.000 rows=1 loops=32)
+                        Cache Key: d_1.course_id
+                        Cache Mode: logical
+                        Hits: 30  Misses: 2  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                        Buffers: shared hit=4
+                        ->  Index Only Scan using course_pkey on course c_1 (actual time=0.002..0.002 rows=1 loops=2)
+                              Index Cond: (course_id = d_1.course_id)
+                              Heap Fetches: 2
+                              Buffers: shared hit=4
+          ->  Index Scan using chunk_embedding_hnsw on chunk ch_1 (actual time=0.310..0.327 rows=5 loops=1)
+                Order By: (embedding <=> '[384 numbers]'::vector)
+                Filter: (((model_id + 0) = $0) AND ((doc_id + 0) = ANY ($2)))
+                Buffers: shared hit=236
+  ->  Nested Loop (actual time=0.328..0.365 rows=5 loops=1)
+        Buffers: shared hit=266
+        ->  Nested Loop (actual time=0.324..0.356 rows=5 loops=1)
+              Buffers: shared hit=256
+              ->  Nested Loop (actual time=0.319..0.345 rows=5 loops=1)
+                    Buffers: shared hit=246
+                    ->  CTE Scan on hits h (actual time=0.313..0.333 rows=5 loops=1)
+                          Buffers: shared hit=236
+                    ->  Index Scan using chunk_pkey on chunk ch (actual time=0.001..0.001 rows=1 loops=5)
+                          Index Cond: ((doc_id = h.doc_id) AND (chunk_no = h.chunk_no))
+                          Buffers: shared hit=10
+              ->  Index Scan using document_pkey on document d (actual time=0.001..0.001 rows=1 loops=5)
+                    Index Cond: (doc_id = ch.doc_id)
+                    Buffers: shared hit=10
+        ->  Index Scan using course_pkey on course c (actual time=0.001..0.001 rows=1 loops=5)
+              Index Cond: (course_id = d.course_id)
+              Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.490 ms
+Execution Time: 0.424 ms
+
+C. HNSW cosine search, course + topic filter (iterative scan)
+query: order of tasks that depend on each other  (course CS-GY 6033, topic graphs)
+Sort (actual time=0.395..0.398 rows=5 loops=1)
+  Sort Key: h.score, ch.doc_id, ch.chunk_no
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=282
+  CTE hits
+    ->  Limit (actual time=0.320..0.347 rows=5 loops=1)
+          Buffers: shared hit=252
+          InitPlan 1 (returns $0)
+            ->  Index Scan using embedding_model_one_active on embedding_model (actual time=0.007..0.008 rows=1 loops=1)
+                  Buffers: shared hit=2
+          InitPlan 4 (returns $5)
+            ->  Nested Loop (actual time=0.047..0.053 rows=5 loops=1)
+                  Buffers: shared hit=11
+                  ->  Index Scan using course_course_code_key on course c_1 (actual time=0.009..0.009 rows=1 loops=1)
+                        Index Cond: ((course_code)::text = 'CS-GY 6033'::text)
+                        Buffers: shared hit=2
+                  ->  Index Scan using document_course_status_idx on document d_1 (actual time=0.036..0.042 rows=5 loops=1)
+                        Index Cond: ((course_id = c_1.course_id) AND ((ingestion_status)::text = 'ready'::text))
+                        Filter: (hashed SubPlan 3)
+                        Rows Removed by Filter: 10
+                        Buffers: shared hit=9
+                        SubPlan 3
+                          ->  Nested Loop (actual time=0.015..0.018 rows=5 loops=1)
+                                Buffers: shared hit=4
+                                ->  Index Scan using topic_name_key on topic t (actual time=0.005..0.006 rows=1 loops=1)
+                                      Index Cond: ((name)::text = 'graphs'::text)
+                                      Buffers: shared hit=2
+                                ->  Index Scan using doc_topic_topic_idx on doc_topic dt (actual time=0.009..0.010 rows=5 loops=1)
+                                      Index Cond: (topic_id = t.topic_id)
+                                      Buffers: shared hit=2
+          ->  Index Scan using chunk_embedding_hnsw on chunk ch_1 (actual time=0.319..0.344 rows=5 loops=1)
+                Order By: (embedding <=> '[384 numbers]'::vector)
+                Filter: (((model_id + 0) = $0) AND ((doc_id + 0) = ANY ($5)))
+                Rows Removed by Filter: 20
+                Buffers: shared hit=252
+  ->  Nested Loop (actual time=0.343..0.388 rows=5 loops=1)
+        Buffers: shared hit=282
+        ->  Nested Loop (actual time=0.333..0.373 rows=5 loops=1)
+              Buffers: shared hit=272
+              ->  Nested Loop (actual time=0.327..0.362 rows=5 loops=1)
+                    Buffers: shared hit=262
+                    ->  CTE Scan on hits h (actual time=0.322..0.350 rows=5 loops=1)
+                          Buffers: shared hit=252
+                    ->  Index Scan using chunk_pkey on chunk ch (actual time=0.001..0.001 rows=1 loops=5)
+                          Index Cond: ((doc_id = h.doc_id) AND (chunk_no = h.chunk_no))
+                          Buffers: shared hit=10
+              ->  Index Scan using document_pkey on document d (actual time=0.001..0.001 rows=1 loops=5)
+                    Index Cond: (doc_id = ch.doc_id)
+                    Buffers: shared hit=10
+        ->  Index Scan using course_pkey on course c (actual time=0.002..0.002 rows=1 loops=5)
+              Index Cond: (course_id = d.course_id)
+              Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=19
+Planning Time: 0.591 ms
+Execution Time: 0.451 ms
+
+D. Keyword (full-text) search
+query: two-phase locking
+Limit (actual time=0.105..0.106 rows=1 loops=1)
+  Buffers: shared hit=22
+  ->  Sort (actual time=0.104..0.105 rows=1 loops=1)
+        Sort Key: (ts_rank_cd(ch.passage_tsv, '''two-phas'' & ''two'' & ''phase'' & ''lock'''::tsquery)) DESC, ch.doc_id, ch.chunk_no
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=22
+        ->  Nested Loop (actual time=0.051..0.100 rows=1 loops=1)
+              Buffers: shared hit=22
+              ->  Nested Loop (actual time=0.035..0.083 rows=1 loops=1)
+                    Join Filter: (ch.doc_id = d.doc_id)
+                    Rows Removed by Join Filter: 16
+                    Buffers: shared hit=20
+                    ->  Seq Scan on chunk ch (actual time=0.026..0.073 rows=1 loops=1)
+                          Filter: (passage_tsv @@ '''two-phas'' & ''two'' & ''phase'' & ''lock'''::tsquery)
+                          Rows Removed by Filter: 154
+                          Buffers: shared hit=17
+                    ->  Seq Scan on document d (actual time=0.001..0.006 rows=17 loops=1)
+                          Filter: ((ingestion_status)::text = 'ready'::text)
+                          Buffers: shared hit=3
+              ->  Index Scan using course_pkey on course c (actual time=0.002..0.002 rows=1 loops=1)
+                    Index Cond: (course_id = d.course_id)
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=7
+Planning Time: 0.310 ms
+Execution Time: 0.125 ms

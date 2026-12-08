@@ -1,0 +1,301 @@
+{
+ "rows": 155,
+ "k": 10,
+ "lists": 12,
+ "configs": [
+  {
+   "config": "exact (seq scan)",
+   "access_path": "seq scan",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.5800485000170283,
+   "p95_ms": 1.8198180000013053
+  },
+  {
+   "config": "HNSW ef_search=10, iterative=off",
+   "access_path": "hnsw",
+   "mean_overlap": 0.8400000000000001,
+   "min_overlap": 0.2,
+   "min_rows": 2,
+   "short_queries": 2,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 0.2,
+    "F2": 0.2
+   },
+   "median_ms": 1.0159635000093203,
+   "p95_ms": 1.2529010000434937
+  },
+  {
+   "config": "HNSW ef_search=10, iterative=relaxed_order",
+   "access_path": "hnsw",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.1058479999803694,
+   "p95_ms": 1.3856470000064292
+  },
+  {
+   "config": "HNSW ef_search=40, iterative=off",
+   "access_path": "hnsw",
+   "mean_overlap": 0.9800000000000001,
+   "min_overlap": 0.8,
+   "min_rows": 8,
+   "short_queries": 1,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 0.8,
+    "F2": 1.0
+   },
+   "median_ms": 1.5974760000005972,
+   "p95_ms": 2.207545000032951
+  },
+  {
+   "config": "HNSW ef_search=40, iterative=relaxed_order",
+   "access_path": "hnsw",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.67787749998638,
+   "p95_ms": 2.300047000005634
+  },
+  {
+   "config": "HNSW ef_search=100, iterative=off",
+   "access_path": "hnsw",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.7387904999850434,
+   "p95_ms": 2.27236900002481
+  },
+  {
+   "config": "HNSW ef_search=100, iterative=relaxed_order",
+   "access_path": "hnsw",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.3172835000148098,
+   "p95_ms": 2.0456390000163083
+  },
+  {
+   "config": "IVFFlat probes=1, iterative=off",
+   "access_path": "ivfflat",
+   "mean_overlap": 0.55,
+   "min_overlap": 0.0,
+   "min_rows": 0,
+   "short_queries": 3,
+   "per_query_overlap": {
+    "E1": 0.7,
+    "E2": 0.4,
+    "E3": 0.6,
+    "P1": 0.8,
+    "P2": 0.1,
+    "P3": 0.7,
+    "P4": 0.2,
+    "P5": 1.0,
+    "F1": 0.0,
+    "F2": 1.0
+   },
+   "median_ms": 0.962119000007533,
+   "p95_ms": 1.3436890000093626
+  },
+  {
+   "config": "IVFFlat probes=1, iterative=relaxed_order",
+   "access_path": "ivfflat",
+   "mean_overlap": 0.6799999999999999,
+   "min_overlap": 0.1,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 0.7,
+    "E2": 0.6,
+    "E3": 0.6,
+    "P1": 0.8,
+    "P2": 0.1,
+    "P3": 0.7,
+    "P4": 0.4,
+    "P5": 1.0,
+    "F1": 0.9,
+    "F2": 1.0
+   },
+   "median_ms": 1.2284279999903447,
+   "p95_ms": 1.4706150000165508
+  },
+  {
+   "config": "IVFFlat probes=3, iterative=off",
+   "access_path": "ivfflat",
+   "mean_overlap": 0.8,
+   "min_overlap": 0.0,
+   "min_rows": 1,
+   "short_queries": 1,
+   "per_query_overlap": {
+    "E1": 0.9,
+    "E2": 0.9,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 0.6,
+    "P3": 0.9,
+    "P4": 0.7,
+    "P5": 1.0,
+    "F1": 0.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.0094030000118437,
+   "p95_ms": 1.2893240000266815
+  },
+  {
+   "config": "IVFFlat probes=3, iterative=relaxed_order",
+   "access_path": "ivfflat",
+   "mean_overlap": 0.89,
+   "min_overlap": 0.6,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 0.9,
+    "E2": 0.9,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 0.6,
+    "P3": 0.9,
+    "P4": 0.7,
+    "P5": 1.0,
+    "F1": 0.9,
+    "F2": 1.0
+   },
+   "median_ms": 1.1317850000125418,
+   "p95_ms": 1.3297130000182733
+  },
+  {
+   "config": "IVFFlat probes=12, iterative=off",
+   "access_path": "ivfflat",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.27522550002368,
+   "p95_ms": 1.3821820000430307
+  },
+  {
+   "config": "IVFFlat probes=12, iterative=relaxed_order",
+   "access_path": "ivfflat",
+   "mean_overlap": 1.0,
+   "min_overlap": 1.0,
+   "min_rows": 10,
+   "short_queries": 0,
+   "per_query_overlap": {
+    "E1": 1.0,
+    "E2": 1.0,
+    "E3": 1.0,
+    "P1": 1.0,
+    "P2": 1.0,
+    "P3": 1.0,
+    "P4": 1.0,
+    "P5": 1.0,
+    "F1": 1.0,
+    "F2": 1.0
+   },
+   "median_ms": 1.3235225000300943,
+   "p95_ms": 1.6075489999707315
+  }
+ ],
+ "hnsw_build_ms": 23.185210000008283,
+ "hnsw_size_kb": 320,
+ "ivf_build_ms": 13.137363999987883,
+ "ivf_size_kb": 320,
+ "software": {
+  "postgresql": "16.15",
+  "pgvector": "0.8.0"
+ }
+}

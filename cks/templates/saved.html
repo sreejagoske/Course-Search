@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Saved · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Saved documents</h1><p class="sub">{{ rows|length }} saved.</p></div></div>
+<div class="tablewrap"><table><tr><th scope="col">Document</th><th scope="col">Course</th><th scope="col">Type</th><th scope="col">Saved</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('doc_view', doc_id=r.doc_id) }}"><b style="font-weight:560">{{ r.title }}</b></a></td><td>{{ r.course_code }}</td><td>{{ r.doc_type|doctype }}</td><td>{{ r.saved_at|ts }}</td>
+<td class="n"><form method="post" action="{{ url_for('unsave_doc', doc_id=r.doc_id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary sm" aria-label="Remove {{ r.title }} from saved">Remove</button></form></td></tr>
+{% else %}<tr><td colspan="5"><div class="empty" style="border:0">You have not saved any documents. Use “Save document” on a document page.</div></td></tr>{% endfor %}</table></div>
+{% endblock %}

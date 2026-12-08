@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}History · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Your search history</h1><p class="sub">Only your own searches are shown.</p></div></div>
+<div class="tablewrap"><table><tr><th scope="col">When</th><th scope="col">Query</th><th scope="col">Method</th><th scope="col" class="n">k</th><th scope="col">Course</th><th scope="col">Topic</th><th scope="col" class="n">Results</th><th scope="col" class="n">Embed ms</th><th scope="col" class="n">Retrieval ms</th></tr>
+{% for r in rows %}<tr><td class="small mute" style="white-space:nowrap">{{ r.searched_at|ts }}</td><td><a href="{{ url_for('search_view', q=r.query_text, mode=r.search_mode, k=r.k, course=r.course_filter or '', topic=r.topic_filter or '') }}">{{ r.query_text }}</a></td><td><span class="tag">{{ r.search_mode }}</span></td><td class="n">{{ r.k }}</td><td>{{ r.course_filter or '–' }}</td><td>{{ r.topic_filter or '–' }}</td><td class="n">{{ r.result_count }}</td><td class="n">{{ r.embed_ms if r.embed_ms is not none else '–' }}</td><td class="n">{{ r.retrieval_ms }}</td></tr>
+{% else %}<tr><td colspan="9"><div class="empty" style="border:0">No searches yet.</div></td></tr>{% endfor %}</table></div>
+{% endblock %}

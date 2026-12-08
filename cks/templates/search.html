@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}Search · Course Knowledge Search{% endblock %}{% block body %}
+<div class="head"><div><h1>Search course material</h1><p class="sub">Ask in your own words, or use exact terms with keyword search.</p></div></div>
+{% include "_searchform.html" %}
+{% if error %}<div class="flash error" id="q-error" role="alert">{{ error }}</div>{% endif %}
+{% if rows is not none %}
+  <div class="runinfo" id="search-status" role="status">
+    <span><b>{{ rows|length }}</b> result{{ '' if rows|length == 1 else 's' }}<span class="sr-only"> for “{{ p.q }}”</span></span>
+    <span>{{ MODE_LABEL[p.mode] }} · k = {{ p.k }}</span>
+    {% if p.course %}<span>course <b>{{ p.course }}</b></span>{% endif %}{% if p.topic %}<span>topic <b>{{ p.topic }}</b></span>{% endif %}
+    <span>retrieval <b>{{ '%.1f'|format(ret_ms) }} ms</b></span>
+    {% if embed_ms is not none %}<span>query embedding <b>{{ '%.1f'|format(embed_ms) }} ms</b></span>{% endif %}
+  </div>
+  {% if not rows %}
+    <div class="flash info">No results. {% if p.mode == 'keyword' %}Keyword search needs every word (after stemming) to appear in one passage; try fewer words or a vector mode.{% else %}No published passages match these filters.{% endif %}</div>
+  {% endif %}
+  {% set top = rows[0].score if rows else 1 %}
+  {% if rows %}<ol class="results" aria-label="Search results" style="list-style:none;margin:0;padding:0">{% endif %}
+  {% for r in rows %}
+  <li><article class="result" aria-labelledby="r{{ loop.index }}">
+    <div class="top-r">
+      <span class="rank" aria-hidden="true">{{ loop.index }}</span>
+      <div class="ttl">
+        <a id="r{{ loop.index }}" href="{{ url_for('doc_view', doc_id=r.doc_id, chunk=r.chunk_no) }}#hit" aria-label="Result {{ loop.index }}: {{ r.title }}">{{ r.title }}</a>
+        <div class="meta">{{ r.course_code }} · section “{{ r.section_label }}” · passage {{ r.chunk_no }} · characters {{ r.char_start }}–{{ r.char_end }}<br>{{ r.source_ref }}</div>
+      </div>
+      <div class="score">
+        {% if p.mode == 'keyword' %}<b>{{ '%.4f'|format(r.score) }}</b>keyword score (higher = better)
+          {% set w = (100 * r.score / top) if top else 0 %}
+        {% elif p.mode == 'hybrid' %}<b>{{ '%.4f'|format(r.score) }}</b>fused score (higher = better)
+          <span style="display:block">{% if r.kw_rank %}keyword #{{ r.kw_rank }}{% else %}no keyword match{% endif %} · {% if r.vec_rank %}vector #{{ r.vec_rank }} ({{ '%.3f'|format(r.distance) }}){% else %}not in vector top {{ pool }}{% endif %}</span>
+          {% set w = (100 * r.score / top) if top else 0 %}
+        {% else %}<b>{{ '%.4f'|format(r.score) }}</b>cosine distance (lower = closer)
+          {% set w = [0, [100, 100 * (1 - r.score)]|min]|max %}
+        {% endif %}
+        <div class="meter" aria-hidden="true"><i style="width:{{ '%.0f'|format(w) }}%"></i></div>
+      </div>
+    </div>
+    <p>{{ r.passage_text }}</p>
+  </article></li>
+  {% endfor %}
+  {% if rows %}</ol>{% endif %}
+  {% if rows and p.mode != 'keyword' %}<p class="mute small">Distance is a similarity measure, not the probability that a passage answers the question.</p>{% endif %}
+{% endif %}
+{% endblock %}
