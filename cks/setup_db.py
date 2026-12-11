@@ -2,7 +2,7 @@
 
     python setup_db.py            # the database named in DATABASE_URL (default: cks)
     python setup_db.py cks_test   # another database on the same server
-    python setup_db.py --if-empty # build only if the database is missing or empty (used by Docker)
+    python setup_db.py --if-empty # build only if missing or empty (Docker, Render + Neon)
 
 Steps: DROP DATABASE IF EXISTS / CREATE DATABASE, CREATE EXTENSION vector,
 run db/schema.sql, db/data.sql, then db/migrations/*.sql in order, ANALYZE, print row counts.
@@ -22,7 +22,11 @@ def rebuild(dbname="cks", quiet=False):
     with psycopg.connect(url_for_db("postgres"), autocommit=True) as admin:
         admin.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(dbname)))
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(dbname)))
-    url = url_for_db(dbname)
+    return load(url_for_db(dbname), dbname, quiet)
+
+
+def load(url, dbname, quiet=False):
+    """Load schema, data and migrations into an existing, empty database (e.g. a hosted one)."""
     with psycopg.connect(url, autocommit=True) as conn:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
         for f in ("schema.sql", "data.sql"):
@@ -58,10 +62,21 @@ def is_loaded(dbname):
         return False
 
 
+def exists(dbname):
+    """True if we can connect to the database (it exists but may be empty)."""
+    try:
+        with psycopg.connect(url_for_db(dbname), connect_timeout=10):
+            return True
+    except psycopg.Error:
+        return False
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--if-empty"]
     name = args[0] if args else default_dbname()
     if "--if-empty" in sys.argv and is_loaded(name):
         print(f"database {name} already loaded; keeping it (run 'python setup_db.py' to rebuild)")
+    elif "--if-empty" in sys.argv and exists(name):
+        load(url_for_db(name), name)          # hosted database (Neon): fill it in place, no DROP/CREATE
     else:
         rebuild(name)

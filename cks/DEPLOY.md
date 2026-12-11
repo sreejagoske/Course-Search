@@ -29,16 +29,11 @@ Without Homebrew: create an empty private repo named `cks-part3` on github.com, 
 
 ## B. Database on Neon (free PostgreSQL with pgvector)
 
-1. neon.tech → sign up → **Create project** (PostgreSQL 16, US East).
-2. Copy the connection string (`postgresql://…neon.tech/neondb?sslmode=require`).
-3. Load the data, using the psql inside the Docker container (Docker Desktop open):
+1. neon.tech → sign up → **Create project** (PostgreSQL 16, AWS US East).
+2. **Connect** → copy the connection string (`postgresql://…neon.tech/neondb?sslmode=require`).
 
-```zsh
-cd ~/Downloads/cks
-docker compose up -d db
-docker compose exec -T db psql "PASTE_NEON_URL" -f - < db/cks_backup.sql
-docker compose exec -T db psql "PASTE_NEON_URL" -c "SELECT count(*) FROM chunk;"   # 155
-```
+Nothing else: on its first start the Render app runs `python setup_db.py --if-empty`, which loads
+schema, data and migrations into the empty Neon database (155 chunks). Later restarts keep the data.
 
 ## C. App on Render (from the website)
 
@@ -48,9 +43,9 @@ paste the Neon URL as `DATABASE_URL` → **Apply**.
 Or **by hand**: render.com → **New → Web Service** → pick `cks-part3`, then
 - Runtime: Python 3 · Instance: Free
 - Build command: `pip install -r requirements.txt && python download_model.py`
-- Start command: `gunicorn -w 1 --threads 4 --timeout 120 -b 0.0.0.0:$PORT app:app`
+- Start command: `python setup_db.py --if-empty && gunicorn -w 1 --threads 4 --timeout 120 -b 0.0.0.0:$PORT app:app`
 - Environment: `DATABASE_URL` = Neon URL · `SECRET_KEY` = output of
-  `python3 -c "import secrets;print(secrets.token_hex(32))"` · `CKS_DEMO_FAILURES` = `0` · `PYTHON_VERSION` = `3.12.7`
+  `openssl rand -hex 32` · `CKS_DEMO_FAILURES` = `0` · `PYTHON_VERSION` = `3.12.7`
 - **Create Web Service**; first build ≈ 5 min; open the `https://….onrender.com` link.
 
 Notes: the free plan sleeps after 15 idle minutes (first visit then takes ~50 s); every `git push`
